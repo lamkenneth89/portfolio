@@ -27,19 +27,20 @@
   /* Separation is carried by borders, not by near-identical fills: on a
      low-contrast monitor the first palette's rules (1.15:1) disappeared.
      Borders are now 2.2:1 against the page; every text colour stays at or
-     above 4.4:1 on every surface it sits on, hover states included. */
+     above 4.5:1 (WCAG AA) on every surface it sits on, hover states included
+     — accent and faint were 4.39 and 4.49 on surface-3 before Dec 2026. */
   --c-surface: #fdfaf5;
   --c-surface-rgb: 253 250 245;
   --c-surface-2: #f0e4d2;
   --c-surface-3: #e8d8c2;
   --c-fg: #3d3530;
   --c-fg-muted: #65594f;
-  --c-fg-faint: #6b5e52;
+  --c-fg-faint: #685b4f;
   --c-rule: #bfa78a;
   --c-rule-strong: #9c8466;
   /* Text-safe teal. The brand teal itself is too light for text and is used
      for fills, glows and decoration only. */
-  --c-accent: #1f6e57;
+  --c-accent: #1d6954;
   --c-accent-fg: #ffffff;
   --c-brand: #49bf9d;
   --c-brand-soft: rgb(73 191 157 / 0.22);
