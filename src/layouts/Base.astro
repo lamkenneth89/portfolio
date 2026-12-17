@@ -30,6 +30,8 @@ interface Props {
   ogType?: 'website' | 'article';
   /** Rendered into <head> as JSON-LD. */
   jsonLd?: Record<string, unknown>;
+  /** Keep the page out of search results (the 404 page). */
+  noindex?: boolean;
 }
 
 const {
@@ -39,6 +41,7 @@ const {
   ogImageAlt,
   ogType = 'website',
   jsonLd,
+  noindex = false,
 } = Astro.props;
 
 // Built by scripts/make-og.mjs and committed.
@@ -63,7 +66,7 @@ const ogImageAbsolute = new URL(url(ogPath), Astro.site).href;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
     <link rel="apple-touch-icon" href={url('/apple-touch-icon.png')} />
     <link rel="sitemap" href={url('/sitemap-index.xml')} />
