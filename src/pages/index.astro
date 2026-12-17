@@ -108,7 +108,15 @@ const jsonLd = {
   address: { '@type': 'PostalAddress', addressLocality: site.location },
   url: new URL(url('/'), Astro.site).href,
   image: new URL(url('/images/opt/root/avatar-800.webp'), Astro.site).href,
-  sameAs: site.socials.map((s) => s.href),
+  // sameAs should name the profile itself; the visible links keep their UTM
+  // tags for referral reporting, but structured data drops them.
+  sameAs: site.socials.map((s) => {
+    const u = new URL(s.href);
+    [...u.searchParams.keys()]
+      .filter((k) => k.startsWith('utm_'))
+      .forEach((k) => u.searchParams.delete(k));
+    return u.href;
+  }),
 };
 ---
 
