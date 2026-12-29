@@ -32,6 +32,10 @@ const SOURCE_FILES = [
 ];
 const OUT_ROOT = path.join(ROOT, 'public/images/opt');
 export const WIDTHS = [800, 1600];
+// Thumbnails also get a small width for the project index, where they render
+// at 88px: without it every row downloaded the 800px file (~570 KB in all).
+// 240 covers 88px at up to ~2.7x pixel density. Keep in step with url.ts.
+export const THUMB_WIDTH = 240;
 
 async function isStale(source, target) {
   if (!existsSync(target)) return true;
@@ -57,7 +61,9 @@ for (const dir of SOURCE_DIRS) {
     const source = path.join(absolute, file);
     const base = file.replace(/\.[^.]+$/, '');
 
-    for (const width of WIDTHS) {
+    const widths =
+      path.basename(dir) === 'thumbs' ? [THUMB_WIDTH, ...WIDTHS] : WIDTHS;
+    for (const width of widths) {
       const target = path.join(outDir, `${base}-${width}.webp`);
       if (!(await isStale(source, target))) {
         skipped += 1;

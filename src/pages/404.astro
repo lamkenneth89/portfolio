@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/url';
+
+// GitHub Pages serves dist/404.html for any path under /portfolio/ that does
+// not exist — old Strata-era links included — instead of its generic page.
+---
+
+<Base title="Page not found — Kenneth Lam" noindex>
+  <section class="mx-auto max-w-[76rem] px-5 pb-28 pt-20 sm:px-8 md:pt-28">
+    <p class="kicker">404</p>
+    <h1 class="mt-5 text-[clamp(2.4rem,6vw,4.2rem)]">
+      This page isn’t here.
+    </h1>
+    <p class="mt-6 max-w-[58ch] text-[1.12rem] text-fg-muted">
+      The link may be from an older version of this site. Everything current
+      is on the home page.
+    </p>
+    <div class="mt-9 flex flex-wrap gap-3">
+      <a href={url('/')} class="btn btn-primary">Go to the home page</a>
+      <a href={url('/#work')} class="btn btn-ghost">See selected work</a>
+    </div>
+  </section>
+</Base>

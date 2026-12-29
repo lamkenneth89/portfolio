@@ -26,7 +26,10 @@ export function imageSet(src: string): { src: string; srcset?: string } {
   const at = (w: number) =>
     url(encodeURI(`/images/opt/${folder}/${name}-${w}.webp`));
 
-  return { src: at(800), srcset: `${at(800)} 800w, ${at(1600)} 1600w` };
+  // Thumbnails carry a 240w derivative for the 88px project-index rows
+  // (see THUMB_WIDTH in scripts/optimize-images.mjs).
+  const small = folder === 'thumbs' ? `${at(240)} 240w, ` : '';
+  return { src: at(800), srcset: `${small}${at(800)} 800w, ${at(1600)} 1600w` };
 }
 
 /**
