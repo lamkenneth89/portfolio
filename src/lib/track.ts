@@ -28,7 +28,7 @@ type Params = Record<string, string | number | boolean>;
 
 const isProduction = () =>
   typeof location !== 'undefined' &&
-  location.hostname === 'lamkenneth89.github.io';
+  location.hostname === new URL(import.meta.env.SITE).hostname;
 
 function reject(reason: string, event: string, params: Params): false {
   // Loud in development, silent in production — a broken event should never
