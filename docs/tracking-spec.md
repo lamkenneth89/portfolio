@@ -25,7 +25,7 @@ anywhere else) so dev traffic can be filtered without guessing at hostnames.
 | `demo_interaction` | `demo_id`, `demo_action` | A visitor loads an embedded demo, plays a video, or opens one in a new tab. |
 | `outbound_click` | `link_domain`, `link_url` | Any link to another host is clicked. Auto-detected; no markup needed. |
 | `resume_download` | — | The résumé button is used, on either page. |
-| `contact_submit` | `contact_method` | The contact form is submitted (`form`) or the email address is clicked (`mailto_link`). |
+| `contact_submit` | `contact_method` | The contact form is submitted (`form`) or a LinkedIn contact link is clicked (`linkedin`). |
 
 `destination_type` is one of `case_study`, `external`, `image` — it separates
 "read the write-up" from "went to look at the Tableau viz", which are different

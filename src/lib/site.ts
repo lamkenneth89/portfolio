@@ -4,6 +4,7 @@ export const site = {
   tagline:
     'Portfolio of Kenneth Lam — customer and digital analytics in banking and consumer brands, CRM strategy, and the software he builds with AI.',
   location: 'Hong Kong',
+  /** Only for the contact form's mailto: — never print it on a page. */
   email: 'lamkenneth89@gmail.com',
   resume:
     'https://drive.google.com/file/d/1A5yYhGElWxe3pMLiLySDahx5Zvi9Zs13/view?usp=sharing',
@@ -36,6 +37,10 @@ export const site = {
    */
   gtm: '',
 } as const;
+
+/** The main way to get in touch. LinkedIn has no public link that opens a new
+ *  message, so this is the profile, where the Message button is. */
+export const linkedin = site.socials[0];
 
 export const facts = [
   { label: 'Based', value: 'Hong Kong' },

@@ -5,7 +5,7 @@ import SectionHead from '../components/SectionHead.astro';
 import FeaturedEntry from '../components/FeaturedEntry.astro';
 import ProjectRow from '../components/ProjectRow.astro';
 import ProfileCard from '../components/ProfileCard.astro';
-import { site } from '../lib/site';
+import { linkedin, site } from '../lib/site';
 import { url } from '../lib/url';
 import { CATEGORIES } from '../content.config';
 
@@ -104,7 +104,6 @@ const jsonLd = {
       name: 'The Chinese University of Hong Kong',
     },
   ],
-  email: `mailto:${site.email}`,
   address: { '@type': 'PostalAddress', addressLocality: site.location },
   url: new URL(url('/'), Astro.site).href,
   image: new URL(url('/images/opt/root/avatar-800.webp'), Astro.site).href,
@@ -287,15 +286,6 @@ const jsonLd = {
             disagree, and someone still has to decide.
           </p>
           <ul class="mt-7">
-            <li class="flex justify-between border-t border-rule py-3">
-              <span class="kicker pt-0.5">Email</span>
-              <a
-                href={`mailto:${site.email}`}
-                class="text-[0.95rem] text-accent hover:underline"
-                data-track="contact_submit"
-                data-contact-method="mailto_link">{site.email}</a
-              >
-            </li>
             {
               site.socials.map((s) => (
                 <li class="flex justify-between border-t border-rule py-3">
@@ -305,8 +295,10 @@ const jsonLd = {
                     target="_blank"
                     rel="noopener"
                     class="text-[0.95rem] text-accent hover:underline"
+                    data-track={s === linkedin ? 'contact_submit' : undefined}
+                    data-contact-method={s === linkedin ? 'linkedin' : undefined}
                   >
-                    Visit ↗
+                    {s === linkedin ? 'Message me' : 'Visit'} ↗
                   </a>
                 </li>
               ))
@@ -319,6 +311,7 @@ const jsonLd = {
 </Base>
 
 <script>
+  import { site } from '../lib/site';
   import { track } from '../lib/track';
 
   // The contact form has no backend by design — it hands the draft to the
@@ -334,7 +327,7 @@ const jsonLd = {
     const message = String(data.get('message') ?? '');
     const body = `Name: ${name}\nEmail: ${email}\n\n${message}`;
     window.location.href =
-      `mailto:lamkenneth89@gmail.com` +
+      `mailto:${site.email}` +
       `?subject=${encodeURIComponent('Contact from portfolio')}` +
       `&body=${encodeURIComponent(body)}`;
   });
