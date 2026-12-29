@@ -1,6 +1,6 @@
 /**
  * On GitHub Pages the site sits under a base path (/portfolio); on Cloudflare
- * Pages it sits at the root. Every internal URL must go through here — a
+ * Workers it sits at the root. Every internal URL must go through here — a
  * hard-coded path 404s on one host or the other, which is the single most
  * common way this deploy breaks.
  */
