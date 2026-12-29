@@ -1,6 +1,6 @@
 # Tracking specification
 
-The measurement contract for lamkenneth89.github.io/portfolio. The site pushes
+The measurement contract for portfolio.lamkenneth89.workers.dev. The site pushes
 to `dataLayer` and nothing else; every tag, filter and destination is
 configured in the GTM web container. Changing what is *collected* means
 changing this document and `src/lib/track.ts`; changing what is *sent* means

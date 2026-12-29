@@ -1,5 +1,6 @@
-# Build the Astro site and deploy it to GitHub Pages.
-name: Deploy site to Pages
+# GitHub Pages holds the old address. This deploys redirects to the live site,
+# which Cloudflare Workers Builds deploys from the same push.
+name: Deploy redirects to Pages
 
 on:
   push:
@@ -38,14 +39,16 @@ jobs:
       - name: Build
         run: npm run build
 
+      - name: Turn the pages into redirects
+        run: npm run redirects
+
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          # Astro emits the whole site here; the repo root is no longer served.
-          path: './dist'
+          path: './dist-redirects'
 
       - name: Deploy to GitHub Pages
         id: deployment

@@ -1,6 +1,6 @@
 # Kenneth Lam — portfolio
 
-Live: **https://lamkenneth89.github.io/portfolio/** · Astro 7 + Tailwind 4, static, deployed to GitHub Pages by `.github/workflows/static.yml`.
+Live: **https://portfolio.lamkenneth89.workers.dev** · Astro 7 + Tailwind 4, static, deployed by Cloudflare Workers Builds on every push to `main` (`wrangler.jsonc`). The old address, https://lamkenneth89.github.io/portfolio/, only redirects there (`.github/workflows/static.yml`).
 
 Read this before changing anything. The detailed content plan lives in a private
 vault on Kenneth's own machine and is **not** in this repo — if a task needs it,
@@ -10,23 +10,24 @@ ask him to paste the relevant part.
 
 ```bash
 npm ci
-npm run dev        # http://localhost:4322/portfolio/  — note the base path
+npm run dev        # http://localhost:4322/
 npm run build      # runs prebuild (images) then astro build -> dist/
 npm run check      # astro check; keep at 0 errors
 npm run images     # regenerate WebP derivatives from source-images/
+npm run redirects  # dist/ -> dist-redirects/, the stubs GitHub Pages serves
 npm run og         # share card — WINDOWS ONLY, see below
 ```
 
 ## Things that will bite you
 
-- **Base path `/portfolio`.** Never hard-code a leading `/` in an internal link.
-  Everything goes through `src/lib/url.ts` (`url()`, `imageSet()`,
-  `resolveDestination()`). Verify at `/portfolio/`, not `/`.
-- **Two hosts, one source.** `astro.config.mjs` picks host and base path: under
-  Cloudflare Workers Builds (`WORKERS_CI`) the site is served from `/`, anywhere
-  else from GitHub Pages' `/portfolio`. Try the Cloudflare one with
-  `WORKERS_CI=1 npm run build`. Links inside markdown cannot use `url()`, so write
-  them relative (`../other-project/`), never as `/portfolio/…`.
+- **Never hard-code an internal link.** Everything goes through
+  `src/lib/url.ts` (`url()`, `imageSet()`, `resolveDestination()`). Links inside
+  markdown cannot use `url()`, so write them relative (`../other-project/`).
+- **The host is `site` in `astro.config.mjs`.** Canonicals, the sitemap, the
+  redirects and the tracking helper's production check all read it. The share
+  card prints it too: change `scripts/make-og.mjs` and run `npm run og`.
+- **The redirects must stay up.** The CV, LinkedIn and a bit.ly link still point
+  at the old address, with UTM tags the stubs carry across.
 - **Image originals live in `source-images/`, outside `public/`**, so the
   multi-megabyte JPEGs are never deployed. Only the WebP derivatives under
   `public/images/opt/` ship, and they are gitignored and regenerated at build.
@@ -40,7 +41,7 @@ npm run og         # share card — WINDOWS ONLY, see below
   `build_type: legacy` (deploy from branch), so every push also runs GitHub's own
   Jekyll build. It fails harmlessly today on the Astro source while the Actions
   workflow does the real deploy. `.nojekyll` would make it *succeed* and publish
-  the bare repo root over the live site. (Fix pending: Settings → Pages → Source →
+  the bare repo root over the redirects. (Fix pending: Settings → Pages → Source →
   GitHub Actions.)
 
 ## Content model
@@ -123,7 +124,7 @@ Kenneth's vault and his user-level Claude settings are not available to you, so
 the hook that normally writes a session log to the vault will not run. Instead:
 
 - Work on a branch and open a pull request. **Do not push to `main`** — the
-  Pages workflow deploys `main` straight to the live site, and Kenneth reviews
+  Cloudflare deploys `main` straight to the live site, and Kenneth reviews
   first.
 - End the pull request description with a short plain summary of what was done
   and what is left, so he can copy it into his notes.
@@ -132,7 +133,7 @@ the hook that normally writes a session log to the vault will not run. Instead:
 
 ## Working style
 
-Verify in a browser, not just by building — the base path, broken images and
+Verify in a browser, not just by building — broken links, broken images and
 tracking bugs all survive a green build. Keep `npm run check` at zero errors.
 Commit messages explain *why*, since this repo's history is the main record a
 fresh session gets.

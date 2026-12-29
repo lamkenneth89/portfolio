@@ -2,8 +2,9 @@
 import Base from '../layouts/Base.astro';
 import { url } from '../lib/url';
 
-// GitHub Pages serves dist/404.html for any path under /portfolio/ that does
-// not exist — old Strata-era links included — instead of its generic page.
+// Cloudflare serves dist/404.html for any path that does not exist
+// (not_found_handling in wrangler.jsonc). Unknown paths on the old GitHub Pages
+// address are redirected here too.
 ---
 
 <Base title="Page not found — Kenneth Lam" noindex>
