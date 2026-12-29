@@ -1,8 +1,7 @@
 /**
- * On GitHub Pages the site sits under a base path (/portfolio); on Cloudflare
- * Workers it sits at the root. Every internal URL must go through here — a
- * hard-coded path 404s on one host or the other, which is the single most
- * common way this deploy breaks.
+ * Every internal URL goes through here, so the site can sit at the root of its
+ * host (as now) or under a base path (as it did on GitHub Pages) without a
+ * hard-coded path breaking.
  */
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
 

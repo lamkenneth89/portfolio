@@ -20,7 +20,7 @@ const H = 630;
 const CREAM = '#fdfaf5';
 const INK = '#3d3530';
 const MUTED = '#65594f';
-const ACCENT = '#1f6e57';
+const ACCENT = '#1d6954';
 
 // Background: the wide Fuji shot, lens flare cropped, summit kept in frame.
 const photo = sharp(path.join(SRC, 'P_20241122_124301.jpg'));
@@ -96,7 +96,7 @@ const blurb = await text(
   660,
 );
 const site = await text(
-  `<span foreground="${MUTED}" font="Segoe UI Semibold 22">lamkenneth89.github.io/portfolio</span>`,
+  `<span foreground="${MUTED}" font="Segoe UI Semibold 22">portfolio.lamkenneth89.workers.dev</span>`,
   `${FONTS}/seguisb.ttf`,
   600,
 );
