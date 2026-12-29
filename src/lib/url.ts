@@ -1,7 +1,8 @@
 /**
- * The site is deployed under a base path (/portfolio). Every internal URL must
- * go through here — a hard-coded leading "/" 404s on GitHub Pages, which is the
- * single most common way this deploy breaks.
+ * On GitHub Pages the site sits under a base path (/portfolio); on Cloudflare
+ * Pages it sits at the root. Every internal URL must go through here — a
+ * hard-coded path 404s on one host or the other, which is the single most
+ * common way this deploy breaks.
  */
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
 
@@ -45,7 +46,7 @@ export function resolveDestination(destination: string): string {
 
 /** True for links that leave the site — used to tag outbound_click events. */
 export function isExternal(href: string): boolean {
-  return /^https?:\/\//.test(href) && !href.includes('lamkenneth89.github.io');
+  return /^https?:\/\//.test(href) && !href.startsWith(import.meta.env.SITE);
 }
 
 export function domainOf(href: string): string {

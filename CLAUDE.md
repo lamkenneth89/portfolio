@@ -22,6 +22,10 @@ npm run og         # share card — WINDOWS ONLY, see below
 - **Base path `/portfolio`.** Never hard-code a leading `/` in an internal link.
   Everything goes through `src/lib/url.ts` (`url()`, `imageSet()`,
   `resolveDestination()`). Verify at `/portfolio/`, not `/`.
+- **Two hosts, one variable.** `SITE_URL` sets host and base path together.
+  Unset means GitHub Pages; the Cloudflare Pages project sets it to its own
+  origin and serves from `/`. Links inside markdown cannot use `url()`, so write
+  them relative (`../other-project/`), never as `/portfolio/…`.
 - **Image originals live in `source-images/`, outside `public/`**, so the
   multi-megabyte JPEGs are never deployed. Only the WebP derivatives under
   `public/images/opt/` ship, and they are gitignored and regenerated at build.

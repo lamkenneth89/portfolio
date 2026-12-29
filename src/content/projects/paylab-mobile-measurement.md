@@ -107,5 +107,5 @@ which defaults to two months. Neither is a data filter, and switching one from
 Testing to Active cannot be undone. Every one of those is a five-minute console
 task that silently costs you months of data if it is done late — which is
 exactly why the checklist for [this site's own
-measurement](/portfolio/projects/portfolio-measurement) exists before the
+measurement](../portfolio-measurement/) exists before the
 traffic does.
