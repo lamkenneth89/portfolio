@@ -27,7 +27,12 @@ npm run og         # share card — WINDOWS ONLY, see below
   redirects and the tracking helper's production check all read it. The share
   card prints it too: change `scripts/make-og.mjs` and run `npm run og`.
 - **The redirects must stay up.** The CV, LinkedIn and a bit.ly link still point
-  at the old address, with UTM tags the stubs carry across.
+  at the old address, with UTM tags the stubs carry across. Leave GitHub Pages
+  on. Making this repo private would also take them down on GitHub's Free plan,
+  which has no Pages for private repos.
+- **Random 404s just after a deploy are normal.** For the first minute or two
+  Cloudflare can miss a page or the stylesheet, so the site may look unstyled.
+  Check again before treating it as a bug.
 - **Image originals live in `source-images/`, outside `public/`**, so the
   multi-megabyte JPEGs are never deployed. Only the WebP derivatives under
   `public/images/opt/` ship, and they are gitignored and regenerated at build.
@@ -100,8 +105,27 @@ container the site falls back to the existing GA4 tag.
 
 ## Where things stand
 
-v1 is live (tag `revamp-v1`; the old HTML5UP Strata site is preserved at tag
-`strata-final`). 22 projects indexed, 4 with written case studies: Audio Analyst,
+*Updated 29 December 2026.* Everything written so far is merged and live; no
+branch or pull request is waiting.
+
+That day (PRs 1 to 5): self-hosted fonts, lighter thumbnails, a 404 page, SEO
+and contrast fixes; the move from GitHub Pages to Cloudflare Workers; redirects
+at the old address; a résumé link without contact details; and LinkedIn in place
+of the email address on every page. **Do not print Kenneth's email or phone
+number anywhere on the site.**
+
+Open from that work:
+
+- **Kenneth, in the consoles:** set the GA4 web stream URL to the new address,
+  and update the site link on LinkedIn and in the CV. Not urgent; the redirects
+  cover both.
+- **Contact form:** it still opens the visitor's mail app through `mailto:`,
+  because there is no domain yet. Once Kenneth buys one: a Cloudflare Worker with
+  Email Routing and Turnstile, and no address in the code. A new domain also
+  means changing `site`, the share card and the redirects.
+
+v1 of the site is at tag `revamp-v1`; the old HTML5UP Strata site is preserved at
+tag `strata-final`. 22 projects indexed, 4 with written case studies: Audio Analyst,
 PayLab, Kana's Stage Dive, and the site's own measurement design.
 
 v2 is about content. Roughly, in order:
@@ -120,12 +144,14 @@ v2 is about content. Roughly, in order:
 
 ## If you are a cloud session
 
-Kenneth's vault and his user-level Claude settings are not available to you, so
-the hook that normally writes a session log to the vault will not run. Instead:
+Kenneth's vault is not in git, and neither it nor his user-level Claude settings
+are available to you, so the hook that normally writes a session log to the vault
+will not run. This file and the git history are all you have. Instead:
 
-- Work on a branch and open a pull request. **Do not push to `main`** — the
-  Cloudflare deploys `main` straight to the live site, and Kenneth reviews
-  first.
+- Work on a branch and open a pull request. **Do not push to `main`** —
+  Cloudflare deploys it straight to the live site, and Kenneth reviews first.
+- If the work changes what is open, update "Where things stand" in the same pull
+  request, so the next session starts from the truth.
 - End the pull request description with a short plain summary of what was done
   and what is left, so he can copy it into his notes.
 - Anything that needs the content plan, his own account of past work, or a
