@@ -22,9 +22,10 @@ npm run og         # share card — WINDOWS ONLY, see below
 - **Base path `/portfolio`.** Never hard-code a leading `/` in an internal link.
   Everything goes through `src/lib/url.ts` (`url()`, `imageSet()`,
   `resolveDestination()`). Verify at `/portfolio/`, not `/`.
-- **Two hosts, one variable.** `SITE_URL` sets host and base path together.
-  Unset means GitHub Pages; the Cloudflare Pages project sets it to its own
-  origin and serves from `/`. Links inside markdown cannot use `url()`, so write
+- **Two hosts, one source.** `astro.config.mjs` picks host and base path: under
+  Cloudflare Workers Builds (`WORKERS_CI`) the site is served from `/`, anywhere
+  else from GitHub Pages' `/portfolio`. Try the Cloudflare one with
+  `WORKERS_CI=1 npm run build`. Links inside markdown cannot use `url()`, so write
   them relative (`../other-project/`), never as `/portfolio/…`.
 - **Image originals live in `source-images/`, outside `public/`**, so the
   multi-megabyte JPEGs are never deployed. Only the WebP derivatives under
