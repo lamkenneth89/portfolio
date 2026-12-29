@@ -6,7 +6,7 @@ export const site = {
   location: 'Hong Kong',
   email: 'lamkenneth89@gmail.com',
   resume:
-    'https://drive.google.com/file/d/1EcTeUnaVEG5usmqJn0npZcdwAuQGRhxe/view?usp=sharing',
+    'https://drive.google.com/file/d/1A5yYhGElWxe3pMLiLySDahx5Zvi9Zs13/view?usp=sharing',
   socials: [
     {
       label: 'LinkedIn',
